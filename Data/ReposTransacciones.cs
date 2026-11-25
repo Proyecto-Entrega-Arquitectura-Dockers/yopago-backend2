@@ -36,7 +36,9 @@ public class ReposTransacciones
 
         // Clientes de prueba: las mismas cédulas que existen en el Autenticador de SSO. Clave: yopago123
         foreach (var (cedula, nombre) in new[] { ("1012345678", "Ana Pérez"), ("1020304050", "Luis Gómez"),
-                                                 ("1000000001", "Cliente OFAC Rechazado"), ("9000000001", "Cliente OFAC En Proceso") })
+                                                 ("1000000001", "Cliente OFAC Rechazado"), ("9000000001", "Cliente OFAC En Proceso"),
+                                                 ("1030000001", "David Ontiveros"), ("1030000002", "J Araque"),
+                                                 ("1030000003", "Andres Beltran"), ("1030000004", "JS Urbano") })
         {
             using var cmd = c.CreateCommand();
             cmd.CommandText = "INSERT OR IGNORE INTO Clientes (Cedula, Nombre, PasswordHash) VALUES ($c, $n, $h)";
